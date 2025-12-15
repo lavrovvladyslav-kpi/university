@@ -1,0 +1,17 @@
+# використовуємо образ Amazon Corretto (JDK 17)
+FROM amazoncorretto:17
+
+# робоча папка всередині контейнера
+WORKDIR /app
+
+# копіюємо код сервера всередину
+COPY TcpServer.java .
+
+# компілюємо код
+RUN javac TcpServer.java
+
+# повідомляємо, що контейнер слухає порт 9000
+EXPOSE 9000
+
+# команда запуску
+CMD ["java", "TcpServer"]

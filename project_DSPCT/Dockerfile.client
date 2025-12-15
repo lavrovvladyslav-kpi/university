@@ -1,0 +1,14 @@
+# використовуємо образ Amazon Corretto (JDK 17)
+FROM amazoncorretto:17
+
+# робоча папка всередині контейнера
+WORKDIR /app
+
+# копіюємо код сервера всередину
+COPY TcpClient.java .
+
+# компілюємо код
+RUN javac TcpClient.java
+
+# команда запуску
+CMD ["java", "TcpClient"]
